@@ -1,0 +1,90 @@
+/**
+ * Copyright 2024 Beijing Baolande Software Corporation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Runtime Library Exception to the Apache 2.0 License:
+ *
+ * As an exception, if you use this Software to compile your source code and
+ * portions of this Software are embedded into the binary product as a result,
+ * you may redistribute such product without providing attribution as would
+ * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
+ */
+
+package proto3
+
+class Backend {
+    let cr: ChunkReader
+    let w: OutputStream
+    let buf = Array<Byte>(DEFAULT_BUFFER_LENGTH, item: 0)
+    var authCode = 0i32
+    public init(r: InputStream, w: OutputStream) {
+        this.cr = ChunkReader(r)
+        this.w = w
+    }
+    func receiveMessage(): Option<(Byte, Array<Byte>)> {
+        var buf: Array<Byte>
+        var obuf = cr.read(5)
+        match (obuf) {
+            case Some(v) => buf = v
+            case None => return None
+        }
+
+        let t = buf[0]
+        let remainlen = Int64(Int32.from_be(buf[1..])) - 4
+
+        obuf = cr.read(remainlen)
+        match (obuf) {
+            case Some(v) => buf = v
+            case None => return None
+        }
+        return (t, buf)
+    }
+    public func receive(): Option<FrontendMessage> {
+        let m = receiveMessage()
+        match (m) {
+            case Some((t, buf)) =>
+                let msg: FrontendMessage
+                match (t) {
+                    case b'B' => msg = Bind()
+                    case b'C' => msg = Close()
+                    case b'D' => msg = Describe()
+                    case b'E' => msg = Execute()
+                    case b'F' => msg = FunctionCall()
+                    case b'f' => msg = CopyFail()
+                    case b'd' => msg = CopyData()
+                    case b'c' => msg = CopyDone()
+                    case b'H' => msg = Flush()
+                    case b'P' => msg = Parse()
+                    case b'p' =>
+                        match (AuthCode.of(authCode)) {
+                            case SASL => msg = SASLInitialResponse()
+                            case SASL_CONTINUE => msg = SASLResponse()
+                            case SASL_FINAL => msg = SASLResponse()
+                            case GSS | GSS_CONTINUE => msg = GSSResponse()
+                            case CLEARTEXT_PASSWORD | MD5_PASSWORD => msg = PasswordMessage()
+                            case _ => msg = PasswordMessage()
+                        }
+
+                    case b'Q' => msg = Query()
+                    case b'S' => msg = Sync()
+                    case b'X' => msg = Terminate()
+                    case _ => throw Exception("unknown message type ${t}")
+                }
+                logger.debug("backend receive ${msg}")
+                msg.decode(buf)
+                return msg
+            case None => return None
+        }
+    }
+}

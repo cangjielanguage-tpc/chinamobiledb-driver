@@ -1,0 +1,173 @@
+/**
+ * Copyright 2024 Beijing Baolande Software Corporation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Runtime Library Exception to the Apache 2.0 License:
+ *
+ * As an exception, if you use this Software to compile your source code and
+ * portions of this Software are embedded into the binary product as a result,
+ * you may redistribute such product without providing attribution as would
+ * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
+ */
+
+package tinypool
+
+from std import log.*
+from std import sync.*
+import collections.*
+import slog.*
+
+public class TinyPool<T> <: Pool<T> & Equatable<TinyPool<T>> {
+    let logger = slog.Default()
+    let DEFAULT_CONN_TIMEOUT = Duration.microsecond * (30)
+    let mux = ReentrantMutex()
+    let idleEntry: BoundedQueue<Entry<T>>
+    let options: Options<T>
+    var ticker: Timer
+    var entryCount: Int32
+    let objId: UInt64
+
+    public init(options: Options<T>) {
+        this.options = options
+        idleEntry = BoundedQueue<Entry<T>>(Int64(options.maxSize))
+        entryCount = options.maxIdleSize
+        let rnd = Random()
+        rnd.seed = UInt64(DateTime.now().toUnixTimeStamp().toMilliseconds())
+        objId = rnd.nextUInt64()
+        ticker = Timer(start: Duration.hour, task: { => ()})
+        initIdleEntry()
+        backgroundCheckIdleLife()
+    }
+
+    public operator func !=(rhs: TinyPool<T>): Bool {
+        return this.objId != rhs.objId
+    }
+
+    public operator func ==(rhs: TinyPool<T>): Bool {
+        return this.objId == rhs.objId
+    }
+
+    func initIdleEntry(): Unit {
+        let list = ArrayList<Future<Unit>>()
+        for (i in 0..options.maxIdleSize) {
+            let fut = spawn {
+                 => createEntry()
+            }
+            list.append(fut)
+        }
+        for (fut in list) {
+            fut.get()
+        }
+    }
+
+    func createEntry(): Unit {
+        var value = options.constructor()
+        match (value) {
+            case Some(v) =>
+                let entry = Entry<T>(this, v)
+                release(entry)
+            case None => throw Exception("constructor entry failed")
+        }
+    }
+
+    func backgroundCheckIdleLife() {
+        ticker.cancel()
+        ticker = Timer(start: options.keepAliveTime, period: options.keepAliveTime, task: checkIdleLife)
+    }
+
+    func checkIdleLife(): Unit {
+        let idleCount = idleEntry.size
+        var discardCount = 0i32
+        let list = ArrayList<Entry<T>>()
+        try {
+            for (i in 0..idleCount) {
+                var item = idleEntry.tryGet()
+                match (item) {
+                    case Some(v) =>
+                        var idle = v.idleDuration()
+                        if ((idle > options.idleTimeout && Int32(idleCount) - discardCount > options.maxIdleSize) ||
+                            (DateTime.now().toUnixTimeStamp() - v.creationTime > options.maxLifeTime)) {
+                            v.acquire()
+                            this.discard(v)
+                            discardCount++
+                        } else {
+                            list.append(v)
+                        }
+                    case None =>
+                        eprintln("can not try get idle")
+                        break
+                }
+            }
+            for (entry in list) {
+                this.release(entry)
+            }
+        } catch (e: Exception) {
+            eprintln("exception ${e.message}")
+        }
+    }
+
+    func getIdleEntry(timeout: Duration): Entry<T> {
+        var item = idleEntry.get(timeout)
+        match (item) {
+            case Some(v) =>
+                v.acquire()
+                return v
+            case None => throw Exception("dead lock")
+        }
+    }
+
+    public func acquire(): Option<Entry<T>> {
+        return acquire(DEFAULT_CONN_TIMEOUT)
+    }
+
+    public func acquire(timeout: Duration): Option<Entry<T>> {
+        mux.lock()
+        if (idleEntry.size == 0 && entryCount < options.maxSize) {
+            entryCount++
+            mux.unlock()
+            var value = options.constructor()
+            match (value) {
+                case Some(v) =>
+                    let entry = Entry<T>(this, v)
+                    entry.acquire()
+                    return entry
+                case None => throw Exception("constructor entry failed")
+            }
+        }
+        mux.unlock()
+        return getIdleEntry(timeout)
+    }
+
+    public func release(entry: Entry<T>): Option<Unit> {
+        if (entry.pool as TinyPool<T> != this) {
+            throw Exception("the entry is owned by another pool")
+        }
+
+        idleEntry.put(entry)
+
+        return
+    }
+
+    public func discard(entry: Entry<T>): Option<Unit> {
+        if (entry.pool as TinyPool<T> != this) {
+            throw Exception("the entry is owned by another pool")
+        }
+        options.destructor(entry.value)
+        return
+    }
+
+    public func stat(): Stat {
+        return Stat()
+    }
+}

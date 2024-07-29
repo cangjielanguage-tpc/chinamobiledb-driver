@@ -1,0 +1,98 @@
+/**
+ * Copyright 2024 Beijing Baolande Software Corporation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Runtime Library Exception to the Apache 2.0 License:
+ *
+ * As an exception, if you use this Software to compile your source code and
+ * portions of this Software are embedded into the binary product as a result,
+ * you may redistribute such product without providing attribution as would
+ * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
+ */
+
+package url
+
+from std import log.*
+from std import math.*
+import slog.*
+
+let logger = slog.Default()
+
+// scheme:[//authority]path[?query][#fragment]
+public class Parser {
+    public static func parseURI(rawUrl: String): Option<URL> {
+        if (rawUrl.isEmpty()) {
+            return None
+        }
+        var url = URL()
+        var remaining: String
+        match (parseScheme(rawUrl)) {
+            case Some(s) =>
+                url.scheme = s[0]
+                remaining = s[1]
+            case _ => return None
+        }
+        if (remaining.startsWith("//")) {
+            var authority = parseAuthority(remaining, start: 2)
+            url.authority = Authority(authority[0])
+            remaining = authority[1]
+        }
+        if (remaining.contains("#")) {
+            let frags = remaining.split("#", 2)
+            url.fragment = frags[1]
+            remaining = frags[0]
+        }
+        if (remaining.contains("?")) {
+            let qrys = remaining.split("?", 2)
+            url.rawQuery = qrys[1]
+            url.parseQuery()
+            url.path = percent_decode(qrys[0])
+        } else {
+            url.path = remaining
+        }
+        return url
+    }
+
+    static func parseScheme(input: String): (Option<(String, String)>) {
+        if (!input[0].isAsciiLetter()) {
+            return None
+        }
+        for (i in 0..input.size) {
+            let c = input[i]
+            if (c.isAsciiLetter() || c.isAsciiNumber() || c == b'+' || c == b'-' || c == b'.') {}
+            else if (c == b':') {
+                return (input[0..i], input[i + 1..])
+            } else {
+                return ("", input)
+            }
+        }
+        return ("", input)
+    }
+
+    static func parseAuthority(input: String, start!: Int64 = 0): (String, String) {
+        var delim = input.size
+        for (c in "/?#") {
+            match (input.indexOf(c, start)) {
+                case Some(wdelim) => delim = min(delim, wdelim)
+                case _ => ()
+            }
+        }
+        return (input[start..delim], input[delim..])
+    }
+
+    static func isCtl(c: Char): Bool {
+        var cv = UInt32(c)
+        return cv < UInt32(' ') || cv == 0x7F
+    }
+}

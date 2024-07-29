@@ -1,0 +1,7 @@
+*.cjo
+*.so
+.vscode
+build/
+module-resolve.json
+*.gcda
+*.gcno

@@ -1,0 +1,43 @@
+{
+  "cjc_version": "0.45.2",
+  "organization": "Beijing Baolande Software Corporation",
+  "name": "sqltype_example",
+  "description": "sqltype example",
+  "version": "0.1.2",
+  "requires": {},
+  "package_requires": {
+    "path_option": [],
+    "package_option": {
+      "opengauss_driver_chunkreader": "../../build/release/opengauss_driver/chunkreader.cjo",
+      "opengauss_driver_collections": "../../build/release/opengauss_driver/collections.cjo",
+      "opengauss_driver_driver": "../../build/release/opengauss_driver/driver.cjo",
+      "opengauss_driver_error": "../../build/release/opengauss_driver/error.cjo",
+      "opengauss_driver_interx": "../../build/release/opengauss_driver/interx.cjo",
+      "opengauss_driver_num": "../../build/release/opengauss_driver/num.cjo",
+      "opengauss_driver_pgconn": "../../build/release/opengauss_driver/pgconn.cjo",
+      "opengauss_driver_proto3": "../../build/release/opengauss_driver/proto3.cjo",
+      "opengauss_driver_sema": "../../build/release/opengauss_driver/sema.cjo",
+      "opengauss_driver_slog": "../../build/release/opengauss_driver/slog.cjo",
+      "opengauss_driver_sqlpool": "../../build/release/opengauss_driver/sqlpool.cjo",
+      "opengauss_driver_subtle": "../../build/release/opengauss_driver/subtle.cjo",
+      "opengauss_driver_tinypool": "../../build/release/opengauss_driver/tinypool.cjo",
+      "opengauss_driver_url": "../../build/release/opengauss_driver/url.cjo",
+      "opengauss_driver_utils": "../../build/release/opengauss_driver/utils.cjo",
+      "zuchongzhi_bits": "../../build/release/zuchongzhi/bits.cjo",
+      "zuchongzhi_crypto.agreement": "../../build/release/zuchongzhi/crypto.agreement.cjo",
+      "zuchongzhi_crypto": "../../build/release/zuchongzhi/crypto.cjo",
+      "zuchongzhi_crypto.digests": "../../build/release/zuchongzhi/crypto.digests.cjo",
+      "zuchongzhi_crypto.encoding": "../../build/release/zuchongzhi/crypto.encoding.cjo",
+      "zuchongzhi_crypto.io": "../../build/release/zuchongzhi/crypto.io.cjo",
+      "zuchongzhi_crypto.macs": "../../build/release/zuchongzhi/crypto.macs.cjo",
+      "zuchongzhi_crypto.modes": "../../build/release/zuchongzhi/crypto.modes.cjo",
+      "zuchongzhi_crypto.padding": "../../build/release/zuchongzhi/crypto.padding.cjo",
+      "zuchongzhi_crypto.parameters": "../../build/release/zuchongzhi/crypto.parameters.cjo",
+      "zuchongzhi_enc": "../../build/release/zuchongzhi/enc.cjo",
+      "zuchongzhi_kdf": "../../build/release/zuchongzhi/kdf.cjo"
+    }
+  },
+  "foreign_requires": {},
+  "output_type": "executable",
+  "command_option": "-Woff unused --diagnostic-format=noColor"
+}
