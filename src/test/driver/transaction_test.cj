@@ -28,7 +28,6 @@ from std import unittest.testmacro.*
 from std import database.sql.*
 
 import utils.*
-import driver.*
 
 @Test
 public class TestTransaction {

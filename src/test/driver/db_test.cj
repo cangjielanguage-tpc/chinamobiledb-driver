@@ -28,7 +28,6 @@ from std import unittest.testmacro.*
 from std import database.sql.*
 from net import tls.*
 import utils.*
-import driver.*
 
 @Test
 public class TestDatasource {

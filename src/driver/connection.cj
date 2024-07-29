@@ -42,8 +42,6 @@ public class PGConnection <: Connection {
         return pgConn.getParams()
     }
     public func createTransaction() {
-        // 事务总是连接master
-        pgConn.checkToResetToMasterConnection()
         PGTransaction(pgConn)
     }
 

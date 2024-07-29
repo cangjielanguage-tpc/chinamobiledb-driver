@@ -29,7 +29,6 @@ from std import database.sql.*
 from std import time.*
 from std import sync.*
 import utils.*
-import driver.*
 
 @Test
 public class TestConnection {
@@ -50,7 +49,7 @@ public class TestConnection {
         try (conn = ds.connect()) {
             let sql1fut: Future<Unit> = spawn {
                  =>
-                let sql1 = "select 'sql1', pg_sleep(2), now()"
+                let sql1 = "select 'sql1', mdp_sleep(2), now()"
                 let statement = conn.prepareStatement(sql1)
                 for (i in 0..10) {
                     println("${DateTime.now()} sql1 ${i}")
@@ -115,7 +114,7 @@ public class TestConnection {
         let ds = drv.open(url)
         let sql1fut: Future<Unit> = spawn {
              => try (conn = ds.connect()) {
-                let sql1 = "select 'sql1', pg_sleep(2), now()"
+                let sql1 = "select 'sql1', mdp_sleep(2), now()"
                 let statement = conn.prepareStatement(sql1)
                 for (i in 0..10) {
                     println("${DateTime.now()} sql1 ${i}")

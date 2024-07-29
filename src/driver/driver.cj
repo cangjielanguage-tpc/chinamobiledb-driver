@@ -84,7 +84,7 @@ let _ = {
 }()
 
 let drivername = "opengauss"
-let driverversion = "0.1.2"
+let driverversion = "0.1.1"
 
 public class PGDriver <: Driver {
     init() {

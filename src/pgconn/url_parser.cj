@@ -35,7 +35,6 @@ public struct URLParser {
         if (let Some(url) <- url.Parser.parseURI(connstr)) {
             var cfg = Config()
             let hosts = parseHost(url.authority.hostinfo)
-            cfg.addrs = hosts
             if (hosts.size > 0) {
                 if (hosts[0][0].size > 0) {
                     cfg.host = hosts[0][0]

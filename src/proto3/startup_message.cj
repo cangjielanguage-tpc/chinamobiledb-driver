@@ -36,16 +36,10 @@ let DriverSetting = HashSet<String>(
         "sslcert",
         "sslkey",
         "sslrootcert",
-        "sslpassword",
-        "sslsni",
         "fallback_application_name",
         "connect_timeout",
-        "connection_timeout",
         "disable_prepared_binary_result",
-        "binary_parameters",
-        "balance",
-        "shuffle_addrs",
-        "priority_addrs"
+        "binary_parameters"
     ]
 )
 

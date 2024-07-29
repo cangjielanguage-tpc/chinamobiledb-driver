@@ -13,7 +13,6 @@
 1. 支持完整的仓颉database包的接口
 2. 与数据库通信以文本通信为主，二进制通信为辅
 3. 支持尽可能多的SqlDataType与数据库类型之间的转换
-4. 支持配置主备集群实例到连接串中，并且自动把DDL、DML、DCL发给主实例。另外，transaction事务也会连接主实例来完成。[连接数据库主备集群说明](/CLUSTER.md)
 
 ## 开发计划
 
@@ -51,9 +50,6 @@
 `build/release/opengauss_driver/collections.cjo`<br>
 `build/release/opengauss_driver/driver.cjo`<br>
 `build/release/opengauss_driver/error.cjo`<br>
-
-`build/release/opengauss_driver/interx.cjo`
-
 `build/release/opengauss_driver/num.cjo`<br>
 `build/release/opengauss_driver/pgconn.cjo`<br>
 `build/release/opengauss_driver/proto3.cjo`<br>
@@ -92,8 +88,6 @@ c) 测试运行src/test目录下的子目录，举例如下：
 
 在工程的module.json中引入数据库驱动的静态库：
 
-<font color='red'>**v0.1.2版本添加了interx包，注意在module.json中新增引用，类似这样："opengauss_driver_interx": "../../build/release/opengauss_driver/interx.cjo",**</font>
-
 ```
   "package_requires": {
     "package_option": {
@@ -101,7 +95,6 @@ c) 测试运行src/test目录下的子目录，举例如下：
             "opengauss_driver_collections": "${path_driver_project}/build/release/opengauss_driver/collections.cjo",
             "opengauss_driver_driver": "${path_driver_project}/build/release/opengauss_driver/driver.cjo",
             "opengauss_driver_error": "${path_driver_project}/build/release/opengauss_driver/error.cjo",
-            "opengauss_driver_interx": "${path_driver_project}/build/release/opengauss_driver/interx.cjo",
             "opengauss_driver_num": "${path_driver_project}/build/release/opengauss_driver/num.cjo",
             "opengauss_driver_pgconn": "${path_driver_project}/build/release/opengauss_driver/pgconn.cjo",
             "opengauss_driver_proto3": "${path_driver_project}/build/release/opengauss_driver/proto3.cjo",
@@ -270,25 +263,7 @@ main(): Int64 {
 }
 ```
 
-## 3. 变更历史
-
-- v0.1.2
-  
-  支持连接串配置主备集群实例地址，DDL/DML/DCL类型的sql自动路由到主实例
-  
-  修改仓颉连接池PooledDatasource配置超时时发生异常的问题
-  
-  添加了interx包，注意在module.json中进行引用，类似这样："opengauss_driver_interx": "../../build/release/opengauss_driver/interx.cjo",
-
-- v0.1.1
-  
-  支持完整的仓颉database包的接口
-  
-  与数据库通信以文本通信为主，二进制通信为辅
-  
-  支持尽可能多的SqlDataType与数据库类型之间的转换
-
-## 4. 技术支持和建议
+## 3. 技术支持和建议
 
 本项目由[北京宝兰德软件股份有限公司](https://www.bessystem.com)研发团队实现并维护。 欢迎大家试用，并提供宝贵的意见和建议。<br>
 

@@ -34,8 +34,6 @@ from net import tls.*
 import proto3.*
 import error.*
 import slog.*
-import utils.*
-import interx.*
 
 let logger = slog.Default()
 
@@ -82,53 +80,8 @@ func startTls(socket: TcpSocket, tlscfg: TlsClientConfig): TlsSocket {
     return conn
 }
 
-public func connect(config: Config, info: String): (PgConn, Int32) {
-    var ignoreAddrs = HashMap<String, String>()
-    var addr = getServerAddr(config, ignoreAddrs)
-    while (true) {
-        try {
-            return connect(config, addr[0], addr[1], addr[2], info)
-        } catch (ex: Exception) {
-            logger.info(
-                "connect ${addr[0]}:${addr[1]} with timeout ${config.connTimeout} ${info} error. ${ex.toString()}")
-            ignoreAddrs.put("${addr[0]}:${addr[1]}", "${ex.toString()}")
-            if (ignoreAddrs.size >= config.addrs.size) {
-                // 所有地址连接都有问题
-                if (config.addrs.size >= 1) {
-                    var exstrs = ""
-                    for ((addrkey, exstr) in ignoreAddrs) {
-                        exstrs += "${addrkey}: ${exstr}\n"
-                    }
-                    throw SqlException(exstrs)
-                } else {
-                    throw ex
-                }
-            } else {
-                addr = getServerAddr(config, ignoreAddrs)
-            }
-        }
-    }
-
-    // 应该到不了这里，补上这行语句是为了避免编译问题
-    throw SqlException("connect error")
-}
-
-public func connectDirect(config: Config, host: String, port: UInt16, info: String): (PgConn, Int32) {
-    var (pgConn, index) = connect(config, host, port, 0i32, info)
-    pgConn.setUseCurAddrOnly(true)
-    return (pgConn, index)
-}
-
-func connect(config: Config, host: String, port: UInt16, index: Int32, info: String): (PgConn, Int32) {
-    var cn = connect(config, host, port, info)
-    let pgConn = PgConn(config, cn, host, port, index)
-    pgConn.startup()
-    return (pgConn, index)
-}
-
-func connect(config: Config, selectedhost: String, selectedport: UInt16, info: String): StreamingSocket {
-    logger.info("connect ${selectedhost}:${selectedport} with timeout ${config.connTimeout} ${info}")
-    var socket = TcpSocket(selectedhost, selectedport)
+public func connect(config: Config): PgConn {
+    var socket = TcpSocket(config.host, config.port)
     socket.connect(timeout: config.connTimeout)
     var conn: StreamingSocket
     if (let Some(tlscfg) <- config.tlsconfig) {
@@ -138,11 +91,9 @@ func connect(config: Config, selectedhost: String, selectedport: UInt16, info: S
             conn = tls
         } catch (ex: Exception) {
             if (config.sslmode == "prefer") {
-                logger.info(
-                    "cannot connect ${selectedhost}:${selectedport} with ssl. ${ex.toString()}\ntry to connect without ssl"
-                )
+                logger.debug("cannot connect with ssl. ${ex.toString()}")
                 socket.close()
-                socket = TcpSocket(selectedhost, selectedport)
+                socket = TcpSocket(config.host, config.port)
                 socket.connect(timeout: config.connTimeout)
                 conn = socket
             } else {
@@ -152,90 +103,16 @@ func connect(config: Config, selectedhost: String, selectedport: UInt16, info: S
     } else {
         conn = socket
     }
-    return conn
-}
-
-func getServerAddr(config: Config, ignoreAddrs: Map<String, String>): (String, UInt16, Int32) {
-    match (getPriorityAddr(config, ignoreAddrs)) {
-        // 首先获取优先级高的服务
-        case Some(v) => return v
-        case _ =>
-                // 如果没有优先级高的服务，那么返回符合规则的服务
-                match (config.balance) {
-            case LEASTCONN => return getLeastConnServerAddr(config, ignoreAddrs)
-            case ROUNDROBIN => return getNextServerAddr(config, ignoreAddrs)
-            case _ => throw SqlException("invalid balance type(${config.balance.value()})")
-        }
-    }
-}
-
-func getNextServerAddr(config: Config, ignoreAddrs: Map<String, String>): (String, UInt16, Int32) {
-    if (config.addrs.size > 0) {
-        var index = Int64(config.addrindex)
-        var addr = config.addrs[Int64(config.addrindex)]
-        while (ignoreAddrs.contains("${addr[0]}:${addr[1]}")) {
-            index = (index + 1) % config.addrs.size
-            if (index == Int64(config.addrindex)) {
-                // 已经一轮了，还没有合适的地址，返回config中的地址
-                return (config.host, config.port, 0i32)
-            }
-            addr = config.addrs[index]
-        }
-        return (addr[0], addr[1], Int32(index))
-    } else {
-        return (config.host, config.port, 0i32)
-    }
-}
-
-func getLeastConnServerAddr(config: Config, ignoreAddrs: Map<String, String>): (String, UInt16, Int32) {
-    if (config.addrs.size > 0) {
-        var leastConnIndex = -1i32
-        var leastConnCount = 999999i32
-        var tmpConnCount = 0i32
-        var index = 0i32
-        for (addr in config.addrs) {
-            if (!ignoreAddrs.contains("${addr[0]}:${addr[1]}")) {
-                tmpConnCount = ConnManager.instance().count(addr[0], addr[1])
-
-                if (tmpConnCount < leastConnCount) {
-                    leastConnIndex = index
-                    leastConnCount = tmpConnCount
-                }
-            }
-            index++
-        }
-        if (leastConnIndex == -1) {
-            // 没有符合要求的，返回config中的地址
-            return (config.host, config.port, 0i32)
-        } else {
-            let addr = config.addrs[Int64(leastConnIndex)]
-            return (addr[0], addr[1], index)
-        }
-    } else {
-        return (config.host, config.port, 0i32)
-    }
-}
-
-func getPriorityAddr(config: Config, ignoreAddrs: Map<String, String>): ?(String, UInt16, Int32) {
-    var index = 0i32
-    for (addr in config.addrs) {
-        if (!ignoreAddrs.contains("${addr[0]}:${addr[1]}")) {
-            if (config.priorityaddrs.contains("${addr[0]}:${addr[1]}")) {
-                return (addr[0], addr[1], index)
-            }
-        }
-        index++
-    }
-    return Option<(String, UInt16, Int32)>.None
+    let pgConn = PgConn(conn, config)
+    pgConn.startup()
+    return pgConn
 }
 
 let objIdSeed = AtomicInt64(1)
 
-const DEFAULT_IS_MASTER_CACHE_INVALID_TIME = 600000
-
 public class PgConn {
-    var config: Config
-    var fb: Frontend
+    let config: Config
+    let fb: Frontend
     var cn: StreamingSocket
     var pid: Int32 = 0
     var secretKey: Int32 = 0
@@ -248,52 +125,13 @@ public class PgConn {
     var statusStatement: String = ""
     let objId = objIdSeed.fetchAdd(1)
     let maxNoticeCount = 100
-    var isMaster = true
-    var lastCheckMasterTime = DateTime.fromUnixTimeStamp(Duration.second)
-    var curHost = ""
-    var curPort = 0u16
-    var useCurAddrOnly = false
     let instanceLock = ReentrantMutex()
     var notices = ArrayList<NoticeResponse>()
-    var pgdb: ?PGDBInteface = Option<PGDBInteface>.None
-    static var modifySqls = HashMap<String, String>()
-    static let modifySqlsLock = ReentrantMutex()
 
-    public init(config: Config, cn: StreamingSocket, host: String, port: UInt16, addrindex: Int32) {
-        this.config = config
+    public init(cn: StreamingSocket, config: Config) {
         this.cn = cn
-        this.config.setAddrIndex(addrindex)
-        this.curHost = host
-        this.curPort = port
-        ConnManager.instance().add(curHost, curPort)
+        this.config = config
         fb = Frontend(cn, cn)
-    }
-    public static func isModifySql(sql: String): Bool {
-        if (modifySqls.size == 0) {
-            synchronized(modifySqlsLock) {
-                if (modifySqls.size == 0) {
-                    var tmpSqls = HashMap<String, String>()
-                    tmpSqls.put("create", "")
-                    tmpSqls.put("alter", "")
-                    tmpSqls.put("drop", "")
-                    tmpSqls.put("reindex", "")
-                    tmpSqls.put("insert", "")
-                    tmpSqls.put("update", "")
-                    tmpSqls.put("delete", "")
-                    tmpSqls.put("truncate", "")
-                    tmpSqls.put("copy", "")
-                    tmpSqls.put("lock", "")
-                    tmpSqls.put("call", "")
-                    tmpSqls.put("grant", "")
-                    tmpSqls.put("revoke", "")
-                    modifySqls = tmpSqls
-                }
-            }
-        }
-        return modifySqls.contains(getFirstWord(sql).toAsciiLower())
-    }
-    public func setUseCurAddrOnly(useCurAddrOnly: Bool) {
-        this.useCurAddrOnly = useCurAddrOnly
     }
     public func toString(): String {
         cn.toString()
@@ -305,32 +143,24 @@ public class PgConn {
         if (status == ConnStatus.Closed) {
             return
         }
-        try {
-            ConnManager.instance().remove(curHost, curPort)
-            status = ConnStatus.Closed
-            statusStatement = ""
-            let term = Terminate()
-            this.send(term)
-            flush()
-        } finally {
-            cn.close()
-        }
+        status = ConnStatus.Closed
+        statusStatement = ""
+        let term = Terminate()
+        this.send(term)
+        flush()
+        cn.close()
     }
     func asyncClose(): Unit {
         if (status == ConnStatus.Closed) {
             return
         }
         status = ConnStatus.Closed
-        // 这个异步函数可能要调整，主要是添加了连接主备集群的功能后，可能会被重用。因此需要避免关闭后被重用，cn就不一样了
-        let tmpcn = cn
         spawn {
-             => try {
-                let term = Terminate()
-                send(term)
-                flush()
-            } finally {
-                tmpcn.close()
-            }
+             =>
+            let term = Terminate()
+            send(term)
+            flush()
+            cn.close()
         }
     }
     public func closeStmt(name: String) {
@@ -493,8 +323,6 @@ public class PgConn {
         return String.fromUtf8(unsafe { sb.getRawArray()[0..sb.size] })
     }
     public func prepare(sql: String, paramOIDs: Array<Int32>): Result<StmtDescription> {
-        // 为sql准备数据库实例，如果sql属于写sql，并且数据库连接的是集群，那么需要把sql发到主实例上
-        prepareDatabaseInstanceForSql(sql)
         while (true) {
             // 连接，这个可以选择往外抛异常，和一直等待，目前暂时做一直等待处理，后续增加配置处理
             match (lock("")) {
@@ -552,12 +380,10 @@ public class PgConn {
         return Ok(stDesc)
     }
     public func execParams(query: String, paramValues: Array<BindParameter>, paramOIDs: Array<Int32>): ResultReader {
-        // 为sql准备数据库实例，如果sql属于写sql，并且数据库连接的是集群，那么需要把sql发到主实例上
-        prepareDatabaseInstanceForSql(query)
-        while (true) {
+        while(true) {
             // 锁连接，这个可以选择往外抛异常，和一直等待，目前暂时做一直等待处理，后续增加配置处理
-            match (lock("")) {
-                case Some(v) =>
+            match(lock("")) {
+                case Some(v) => 
                     logger.info("${v.message}. sleep 1 second and try again")
                     sleep(Duration.second)
                 case _ => break
@@ -622,12 +448,10 @@ public class PgConn {
         }
     }
     public func simpleExec(sql: String): ResultReader {
-        // 为sql准备数据库实例，如果sql属于写sql，并且数据库连接的是集群，那么需要把sql发到主实例上
-        prepareDatabaseInstanceForSql(sql)
-        while (true) {
+        while(true) {
             // 锁连接，这个可以选择往外抛异常，和一直等待，目前暂时做一直等待处理，后续增加配置处理
-            match (lock("")) {
-                case Some(v) =>
+            match(lock("")) {
+                case Some(v) => 
                     logger.info("${v.message}. sleep 1 second and try again")
                     sleep(Duration.second)
                 case _ => break
@@ -817,92 +641,5 @@ public class PgConn {
 
     public func getStatus(): ConnStatus {
         return status
-    }
-
-    public func isMasterUseCache(): Bool {
-        if (config.addrs.size <= 1) {
-            // 单一地址都认为是主库
-            isMaster = true
-            return isMaster
-        }
-
-        if (lastCheckMasterTime + Duration.millisecond * DEFAULT_IS_MASTER_CACHE_INVALID_TIME < DateTime.now()) {
-            match (pgdb) {
-                case Some(v) =>
-                    try {
-                        isMaster = v.checkIsMaster(curHost, curPort)
-                    } catch (ex: Exception) {
-                        // 有异常认为不是master
-                        logger.error("checkIsMaster error: ${ex.toString()}")
-                        isMaster = false
-                    }
-                    lastCheckMasterTime = DateTime.now()
-                case _ => logger.error(
-                    "Cannot determine if the database(${curHost}:${curPort}) is master because PGDBInteface is not set."
-                )
-            }
-        }
-        return isMaster
-    }
-
-    public func prepareDatabaseInstanceForSql(sql: String): Unit {
-        if (isModifySql(sql)) {
-            // 如果是修改类型的sql，找到合适的实例去执行
-            checkToResetToMasterConnection()
-        }
-    }
-
-    public func checkToResetToMasterConnection(): Unit {
-        if (!isMasterUseCache()) {
-            // 如果不是主，那么连接到主
-            var ignoreAddrs = ArrayList<(String, UInt16)>()
-            ignoreAddrs.append((curHost, curPort))
-            resetToMasterConnection(ignoreAddrs)
-            isMaster = true
-        }
-    }
-
-    public func resetToMasterConnection(ignoreAddrs: ArrayList<(String, UInt16)>): Unit {
-        if (status == ConnStatus.Closed) {
-            throw SqlException("cannot reset a closed connection")
-        }
-        match (pgdb) {
-            case Some(v) => try {
-                var masterAddr = v.findMaster(ignoreAddrs)
-                // 找到了master
-                if ((curHost != masterAddr[0]) || (curPort != masterAddr[1])) {
-                    // 如果地址与当前不一样，重置当前连接，然后连接到master
-                    try {
-                        ConnManager.instance().remove(curHost, curPort)
-                        status = ConnStatus.Closed
-                        statusStatement = ""
-                        let term = Terminate()
-                        this.send(term)
-                        flush()
-                        cn.close()
-                    } catch (ex: Exception) {
-                        logger.error(
-                            "close connection to ${curHost}:${curPort} error in resetToMasterConnection. ${ex.toString()}"
-                        )
-                    }
-                    // 连接到master
-                    curHost = masterAddr[0]
-                    curPort = masterAddr[1]
-                    cn = connect(config, curHost, curPort, " to reset the pgconn to the master instance")
-                    ConnManager.instance().add(curHost, curPort)
-                    fb = Frontend(cn, cn)
-                    startup()
-                }
-            } catch (ex: Exception) {
-                // 没有找到master，使用当前的服务尝试继续执行sql
-                logger.warn(
-                    "cannot find the master database instance. ${ex.toString()}.\n continue with current connection.")
-            }
-            case _ => logger.error("Cannot find the master database instance because PGDBInteface is not set.")
-        }
-    }
-
-    public func setPgdb(pgdb: PGDBInteface): Unit {
-        this.pgdb = pgdb
     }
 }

@@ -29,25 +29,15 @@ from net import tls.*
 
 public struct Config <: ToString {
     public var scheme = DBType.Postgres
-    public var addrs = ArrayList<(String, UInt16)>()
     public var host = "127.0.0.1"
     public var port = 5432u16
     public var database = "postgres"
     public var user = "postgres"
     public var password = ""
-    // 默认连接超时设置为3分钟
-    public var connTimeout: Option<Duration> = Duration.minute * 3
+    public var connTimeout: Option<Duration> = None
     public var tlsconfig: Option<TlsClientConfig> = None
     public var sslmode = ""
-    public var balance = BalanceType.LEASTCONN
-    public var addrindex = 0i32
-    public var shuffleaddrs = false
-    // 优先连接的地址
-    public var priorityaddrs = HashMap<String, String>()
     public var params = HashMap<String, String>()
-    public mut func setAddrIndex(index: Int32) {
-        addrindex = index
-    }
     public func toString(): String {
         return "host='${host}', port='${port}', database='${database}', user='${user}', password='${password}', sslmode='${sslmode}', params='${params}'"
     }

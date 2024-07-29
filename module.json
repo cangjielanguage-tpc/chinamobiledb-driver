@@ -1,21 +1,21 @@
 {
-  "cjc_version": "0.45.2",
-  "organization": "Beijing Baolande Software Corporation",
-  "name": "opengauss_driver",
-  "description": "opengauss driver for cangjie",
-  "version": "0.1.2",
-  "requires": {
-    "zuchongzhi": {
-      "organization": "crypto",
-      "version": "1.0.0",
-      "path": "./crypto-develop"
-    }
-  },
-  "package_requires": {
-    "path_option": [],
-    "package_option": {}
-  },
-  "foreign_requires": {},
-  "output_type": "static",
-  "command_option": "-Woff unused --diagnostic-format=noColor"
+	"cjc_version": "0.45.2",
+	"organization": "Beijing Baolande Software Corporation",
+	"name": "opengauss_driver",
+	"description": "opengauss driver for cangjie",
+	"version": "0.1.1",
+	"requires": {
+		"zuchongzhi": {
+			"organization": "crypto",
+			"version": "1.0.0",
+			"path": "./crypto-develop"
+		}
+	},
+	"package_requires": {
+		"path_option": [],
+		"package_option": {}
+	},
+	"foreign_requires": {},
+	"output_type": "static",
+	"command_option": "-Woff unused --diagnostic-format=noColor"
 }
