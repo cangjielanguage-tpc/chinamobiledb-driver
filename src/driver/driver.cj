@@ -85,6 +85,7 @@ let _ = {
 
 let drivername = "opengauss"
 let driverversion = "0.1.2"
+let driverstarttime = DateTime.now()
 
 public class PGDriver <: Driver {
     init() {
@@ -134,5 +135,8 @@ public class PGDriver <: Driver {
             return PGDB(config)
         }
         throw SqlException("failed to parse as URL ${connstr}")
+    }
+    public func getDriverStartTime(): DateTime {
+        return driverstarttime
     }
 }

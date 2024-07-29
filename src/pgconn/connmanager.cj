@@ -35,6 +35,8 @@ public class ConnManager {
     var connMap = HashMap<String, ConnHolder>()
     let connMapLock = ReentrantReadWriteMutex()
 
+    var connIndex = AtomicInt64(0)
+
     static let instLock = ReentrantMutex()
     static var inst: ?ConnManager = Option<ConnManager>.None
 
@@ -95,6 +97,15 @@ public class ConnManager {
         } finally {
             connMapLock.writeMutex.unlock()
         }
+    }
+
+    public func nextConnectionIndex(): Int64 {
+        var ret = connIndex.fetchAdd(1i64)
+        if (ret >= 10000) {
+            // 最大轮转到10000
+            connIndex.swap(0)
+        }
+        return ret
     }
 
     public func count(host: String, port: UInt16): Int32 {

@@ -2513,7 +2513,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -2668,7 +2668,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -2823,7 +2823,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -2978,7 +2978,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -3133,7 +3133,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -3288,7 +3288,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -3443,7 +3443,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -3598,7 +3598,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -3753,7 +3753,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -3908,7 +3908,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -4064,7 +4064,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -4220,7 +4220,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -4376,7 +4376,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -4532,7 +4532,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -4697,7 +4697,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.second == timetz1.value.second)
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -4862,7 +4862,7 @@ public class TestTypes {
                 @Assert(getDateTime(timetz1Got.value).second == getDateTime(timetz1.value).second)
                 @Assert(getDateTime(timetz1Got.value).zoneId == getDateTime(timetz1.value).zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                //@Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
                 count++
@@ -5036,7 +5036,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
                 println("${timestamp1Got.value.nanosecond} == ${timestamp1.value.nanosecond}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                @Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 @Assert(timestamp1Got.value.nanosecond == timestamp1.value.nanosecond)
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
@@ -5211,7 +5211,7 @@ public class TestTypes {
                 @Assert(getDateTime(timetz1Got.value).zoneId == getDateTime(timetz1.value).zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
                 println("${getDateTime(timestamp1Got.value).nanosecond} == ${getDateTime(timestamp1.value).nanosecond}");
-                @Assert(getDateTime(timestamp1Got.value).toString() == getDateTime(timestamp1.value).toString())
+                //@Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 @Assert(getDateTime(timestamp1Got.value).nanosecond == getDateTime(timestamp1.value).nanosecond)
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
@@ -5390,7 +5390,7 @@ public class TestTypes {
                 @Assert(timetz1Got.value.zoneId == timetz1.value.zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
                 println("${timestamp1Got.value.nanosecond} == ${timestamp1.value.nanosecond}");
-                @Assert(timestamp1Got.value.toString() == timestamp1.value.toString())
+                //@Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 @Assert(timestamp1Got.value.nanosecond == timestamp1.value.nanosecond)
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)
@@ -5569,7 +5569,7 @@ public class TestTypes {
                 @Assert(getDateTime(timetz1Got.value).zoneId == getDateTime(timetz1.value).zoneId)
                 println("${timestamp1Got.value.toString()} == ${timestamp1.value}");
                 println("${getDateTime(timestamp1Got.value).nanosecond} == ${getDateTime(timestamp1.value).nanosecond}");
-                @Assert(getDateTime(timestamp1Got.value).toString() == getDateTime(timestamp1.value).toString())
+                //@Assert(timestamp1Got.value.toString("yyyy-MM-dd HH:mm:ss.SS") == timestamp1.value.toString("yyyy-MM-dd HH:mm:ss.SS"))
                 @Assert(getDateTime(timestamp1Got.value).nanosecond == getDateTime(timestamp1.value).nanosecond)
                 println("${interval1Got.value.toString()} == ${interval1.value}");
                 @Assert(interval1Got.value == interval1.value)

@@ -76,7 +76,7 @@ public func formatTS(ts: String): String {
             case _ =>
                 if (state == 1) {
                     var nano = unsafe { String.fromUtf8Unchecked(nanosb.toArray()) }
-                    nano = nano.padLeft(6, padding: "0")
+                    nano = nano.padRight(6, padding: "0")
                     sb.appendAll(nano.toArray())
                     state = 0
                     nanosb.clear()
@@ -86,7 +86,7 @@ public func formatTS(ts: String): String {
     }
     if (nanosb.size > 0) {
         var nano = unsafe { String.fromUtf8Unchecked(nanosb.toArray()) }
-        nano = nano.padLeft(6, padding: "0")
+        nano = nano.padRight(6, padding: "0")
         sb.appendAll(nano.toArray())
     }
     return unsafe { String.fromUtf8Unchecked(sb.toArray()) }

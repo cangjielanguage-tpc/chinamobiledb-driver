@@ -47,35 +47,23 @@
 
 编译的静态库位于：
 
-`build/release/opengauss_driver/chunkreader.cjo`<br>
-`build/release/opengauss_driver/collections.cjo`<br>
-`build/release/opengauss_driver/driver.cjo`<br>
-`build/release/opengauss_driver/error.cjo`<br>
+`target/release/opengauss_driver/chunkreader.cjo`<br>
+`target/release/opengauss_driver/collections.cjo`<br>
+`target/release/opengauss_driver/driver.cjo`<br>
+`target/release/opengauss_driver/error.cjo`<br>
 
-`build/release/opengauss_driver/interx.cjo`
+`target/release/opengauss_driver/interx.cjo`
 
-`build/release/opengauss_driver/num.cjo`<br>
-`build/release/opengauss_driver/pgconn.cjo`<br>
-`build/release/opengauss_driver/proto3.cjo`<br>
-`build/release/opengauss_driver/sema.cjo`<br>
-`build/release/opengauss_driver/slog.cjo`<br>
-`build/release/opengauss_driver/sqlpool.cjo`<br>
-`build/release/opengauss_driver/subtle.cjo`<br>
-`build/release/opengauss_driver/tinypool.cjo`<br>
-`build/release/opengauss_driver/url.cjo`<br>
-`build/release/opengauss_driver/utils.cjo`<br>
-`build/release/zuchongzhi/bits.cjo`<br>
-`build/release/zuchongzhi/crypto.agreement.cjo`<br>
-`build/release/zuchongzhi/crypto.cjo`<br>
-`build/release/zuchongzhi/crypto.digests.cjo`<br>
-`build/release/zuchongzhi/crypto.encoding.cjo`<br>
-`build/release/zuchongzhi/crypto.io.cjo`<br>
-`build/release/zuchongzhi/crypto.macs.cjo`<br>
-`build/release/zuchongzhi/crypto.modes.cjo`<br>
-`build/release/zuchongzhi/crypto.padding.cjo`<br>
-`build/release/zuchongzhi/crypto.parameters.cjo`<br>
-`build/release/zuchongzhi/enc.cjo`<br>
-`build/release/zuchongzhi/kdf.cjo`<br>
+`target/release/opengauss_driver/num.cjo`<br>
+`target/release/opengauss_driver/pgconn.cjo`<br>
+`target/release/opengauss_driver/proto3.cjo`<br>
+`target/release/opengauss_driver/sema.cjo`<br>
+`target/release/opengauss_driver/slog.cjo`<br>
+`target/release/opengauss_driver/sqlpool.cjo`<br>
+`target/release/opengauss_driver/subtle.cjo`<br>
+`target/release/opengauss_driver/tinypool.cjo`<br>
+`target/release/opengauss_driver/url.cjo`<br>
+`target/release/opengauss_driver/utils.cjo`<br>
 
 ### 1.2 单元测试
 
@@ -92,38 +80,26 @@ c) 测试运行src/test目录下的子目录，举例如下：
 
 在工程的module.json中引入数据库驱动的静态库：
 
-<font color='red'>**v0.1.2版本添加了interx包，注意在module.json中新增引用，类似这样："opengauss_driver_interx": "../../build/release/opengauss_driver/interx.cjo",**</font>
+<font color='red'>**v0.1.2版本添加了interx包，注意在module.json中新增引用，类似这样："opengauss_driver_interx": "../../target/release/opengauss_driver/interx.cjo",**</font>
 
 ```
   "package_requires": {
     "package_option": {
-            "opengauss_driver_chunkreader": "${path_driver_project}/build/release/opengauss_driver/chunkreader.cjo",
-            "opengauss_driver_collections": "${path_driver_project}/build/release/opengauss_driver/collections.cjo",
-            "opengauss_driver_driver": "${path_driver_project}/build/release/opengauss_driver/driver.cjo",
-            "opengauss_driver_error": "${path_driver_project}/build/release/opengauss_driver/error.cjo",
-            "opengauss_driver_interx": "${path_driver_project}/build/release/opengauss_driver/interx.cjo",
-            "opengauss_driver_num": "${path_driver_project}/build/release/opengauss_driver/num.cjo",
-            "opengauss_driver_pgconn": "${path_driver_project}/build/release/opengauss_driver/pgconn.cjo",
-            "opengauss_driver_proto3": "${path_driver_project}/build/release/opengauss_driver/proto3.cjo",
-            "opengauss_driver_sema": "${path_driver_project}/build/release/opengauss_driver/sema.cjo",
-            "opengauss_driver_slog": "${path_driver_project}/build/release/opengauss_driver/slog.cjo",
-            "opengauss_driver_sqlpool": "${path_driver_project}/build/release/opengauss_driver/sqlpool.cjo",
-            "opengauss_driver_subtle": "${path_driver_project}/build/release/opengauss_driver/subtle.cjo",
-            "opengauss_driver_tinypool": "${path_driver_project}/build/release/opengauss_driver/tinypool.cjo",
-            "opengauss_driver_url": "${path_driver_project}/build/release/opengauss_driver/url.cjo",
-            "opengauss_driver_utils": "${path_driver_project}/build/release/opengauss_driver/utils.cjo",
-            "zuchongzhi_bits": "${path_driver_project}/build/release/zuchongzhi/bits.cjo",
-            "zuchongzhi_crypto.agreement": "${path_driver_project}/build/release/zuchongzhi/crypto.agreement.cjo",
-            "zuchongzhi_crypto": "${path_driver_project}/build/release/zuchongzhi/crypto.cjo",
-            "zuchongzhi_crypto.digests": "${path_driver_project}/build/release/zuchongzhi/crypto.digests.cjo",
-            "zuchongzhi_crypto.encoding": "${path_driver_project}/build/release/zuchongzhi/crypto.encoding.cjo",
-            "zuchongzhi_crypto.io": "${path_driver_project}/build/release/zuchongzhi/crypto.io.cjo",
-            "zuchongzhi_crypto.macs": "${path_driver_project}/build/release/zuchongzhi/crypto.macs.cjo",
-            "zuchongzhi_crypto.modes": "${path_driver_project}/build/release/zuchongzhi/crypto.modes.cjo",
-            "zuchongzhi_crypto.padding": "${path_driver_project}/build/release/zuchongzhi/crypto.padding.cjo",
-            "zuchongzhi_crypto.parameters": "${path_driver_project}/build/release/zuchongzhi/crypto.parameters.cjo",
-            "zuchongzhi_enc": "${path_driver_project}/build/release/zuchongzhi/enc.cjo",
-            "zuchongzhi_kdf": "${path_driver_project}/build/release/zuchongzhi/kdf.cjo"
+            "opengauss_driver_chunkreader": "${path_driver_project}/target/release/opengauss_driver/chunkreader.cjo",
+            "opengauss_driver_collections": "${path_driver_project}/target/release/opengauss_driver/collections.cjo",
+            "opengauss_driver_driver": "${path_driver_project}/target/release/opengauss_driver/driver.cjo",
+            "opengauss_driver_error": "${path_driver_project}/target/release/opengauss_driver/error.cjo",
+            "opengauss_driver_interx": "${path_driver_project}/target/release/opengauss_driver/interx.cjo",
+            "opengauss_driver_num": "${path_driver_project}/target/release/opengauss_driver/num.cjo",
+            "opengauss_driver_pgconn": "${path_driver_project}/target/release/opengauss_driver/pgconn.cjo",
+            "opengauss_driver_proto3": "${path_driver_project}/target/release/opengauss_driver/proto3.cjo",
+            "opengauss_driver_sema": "${path_driver_project}/target/release/opengauss_driver/sema.cjo",
+            "opengauss_driver_slog": "${path_driver_project}/target/release/opengauss_driver/slog.cjo",
+            "opengauss_driver_sqlpool": "${path_driver_project}/target/release/opengauss_driver/sqlpool.cjo",
+            "opengauss_driver_subtle": "${path_driver_project}/target/release/opengauss_driver/subtle.cjo",
+            "opengauss_driver_tinypool": "${path_driver_project}/target/release/opengauss_driver/tinypool.cjo",
+            "opengauss_driver_url": "${path_driver_project}/target/release/opengauss_driver/url.cjo",
+            "opengauss_driver_utils": "${path_driver_project}/target/release/opengauss_driver/utils.cjo"
     },
     "path_option": []
   },
@@ -278,7 +254,7 @@ main(): Int64 {
   
   修改仓颉连接池PooledDatasource配置超时时发生异常的问题
   
-  添加了interx包，注意在module.json中进行引用，类似这样："opengauss_driver_interx": "../../build/release/opengauss_driver/interx.cjo",
+  添加了interx包，注意在module.json中进行引用，类似这样："opengauss_driver_interx": "../../target/release/opengauss_driver/interx.cjo",
 
 - v0.1.1
   

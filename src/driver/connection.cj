@@ -78,6 +78,14 @@ public class PGConnection <: Connection {
         logger.debug("driver conn[${objId}] closed")
     }
 
+    public func getHost(): String {
+        return pgConn.getHost()
+    }
+
+    public func getPort(): UInt16 {
+        return pgConn.getPort()
+    }
+
     /*
      * 通过传入的 sql 语句，返回一个预执行的 Statement 对象实例
      * 参数 sql - 预执行的 sql 语句

@@ -72,7 +72,15 @@ public class ResultReader {
                         case bm: DataRow =>
                             this.values = bm.fields
                             return true
-                        case bm: ErrorResponse => throw SqlException(bm.getMessage())
+                        case bm: ErrorResponse => 
+                            try {
+                                // 先关闭reader，再往外抛出异常，避免外部没有关闭close而导致消息混乱
+                                close()
+                            } catch (ex: Exception) {
+                                logger.warn("close error while nextRow. ${ex.toString()}")
+                            } finally {
+                                throw SqlException(bm.getMessage())
+                            }
                         case _ => ()
                     }
                 case None => return false

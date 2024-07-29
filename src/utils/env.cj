@@ -50,10 +50,11 @@ public func loadDefaultEnv(): Unit {
                         if (kv.size > 1) {
                             key = kv[0].trimAscii()
                             value = kv[1].trimAscii()
-                        } else {
+                            os.setEnv(key, value)
+                        } else if (kv.size > 0) {
                             key = kv[0].trimAscii()
+                            os.setEnv(key, value)
                         }
-                        os.setEnv(key, value)
                     }
                     case None => break
                 }
