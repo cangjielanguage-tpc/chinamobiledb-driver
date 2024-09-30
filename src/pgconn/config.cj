@@ -37,6 +37,10 @@ public struct Config <: ToString {
     public var password = ""
     // 默认连接超时设置为3分钟
     public var connTimeout: Option<Duration> = Duration.minute * 3
+    public var readTimeout = Option<Duration>.None
+    public var writeTimeout = Option<Duration>.None
+    public var sendBufferSize = Option<Int64>.None
+    public var receiveBufferSize = Option<Int64>.None
     public var tlsconfig: Option<TlsClientConfig> = None
     public var sslmode = ""
     public var balance = BalanceType.LEASTCONN

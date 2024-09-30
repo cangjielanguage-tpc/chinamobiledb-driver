@@ -136,6 +136,10 @@ public class PgConnInterceptorManager {
         for (inter in inters) {
             try {
                 inter.connectStart(context)
+            } catch (ex: InterceptorBreakException) {
+                // 如果是这个异常，那么直接往外抛出
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex.toString()}")
+                throw ex
             } catch (ex: Exception) {
                 logger.error("interceptor ${inter.name()} connectStart error. ${ex.toString()}")
             }
@@ -150,6 +154,10 @@ public class PgConnInterceptorManager {
         for (inter in inters) {
             try {
                 inter.connectSuccess(context)
+            } catch (ex: InterceptorBreakException) {
+                // 如果是这个异常，那么直接往外抛出
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex.toString()}")
+                throw ex
             } catch (ex: Exception) {
                 logger.error("interceptor ${inter.name()} connectSuccess error. ${ex.toString()}")
             }
@@ -164,6 +172,10 @@ public class PgConnInterceptorManager {
         for (inter in inters) {
             try {
                 inter.connectException(context, ex)
+            } catch (ex: InterceptorBreakException) {
+                // 如果是这个异常，那么直接往外抛出
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex.toString()}")
+                throw ex
             } catch (ex2: Exception) {
                 logger.error("interceptor ${inter.name()} connectException error. ${ex2.toString()}")
             }
@@ -178,6 +190,10 @@ public class PgConnInterceptorManager {
         for (inter in inters) {
             try {
                 inter.close(context)
+            } catch (ex: InterceptorBreakException) {
+                // 如果是这个异常，那么直接往外抛出
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex.toString()}")
+                throw ex
             } catch (ex: Exception) {
                 logger.error("interceptor ${inter.name()} close error. ${ex.toString()}")
             }

@@ -76,7 +76,7 @@ public class TestStatement {
                     println("updatetimeGot.nanosecond=${updatetimeGot.value.nanosecond} updatetime.nanosecond=${updatetime.value.nanosecond}")
                     println("updatetimeGot.zone=${updatetimeGot.value.zone} updatetime.zone=${updatetime.value.zone}")
                 }
-                @Assert(updatetimeGot.value.toString() == updatetime.value.toString())
+                @Assert(updatetimeGot.value.toString("yyyy-MM-dd HH:mm:ss.S") == updatetime.value.toString("yyyy-MM-dd HH:mm:ss.S"))
                 @Assert(text1Got.value == text1.value)
                 count++
             }

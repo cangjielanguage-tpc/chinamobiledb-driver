@@ -151,9 +151,45 @@ func connect(connId: Int64, config: Config, host: String, port: UInt16, index: I
     return (pgConn, index)
 }
 
+func setSocketOps(socket: TcpSocket, config: Config, host: String, port: UInt16) {
+    match(config.readTimeout) {
+        case Some(v) => 
+            if (v.toMicroseconds() > 0) {
+                socket.readTimeout = v
+                logger.info("${host}:${port} readTimeout=${v}")
+            }
+        case _ => ()
+    }
+    match(config.writeTimeout) {
+        case Some(v) => 
+            if (v.toMicroseconds() > 0) {
+                socket.writeTimeout = v
+                logger.info("${host}:${port} writeTimeout=${v}")
+            }
+        case _ => ()
+    }
+    match(config.sendBufferSize) {
+        case Some(v) => 
+            if (v > 0) {
+                socket.sendBufferSize = v
+                logger.info("${host}:${port} sendBufferSize=${v}")
+            }
+        case _ => ()
+    }
+    match(config.receiveBufferSize) {
+        case Some(v) => 
+            if (v > 0) {
+                socket.receiveBufferSize = v
+                logger.info("${host}:${port} receiveBufferSize=${v}")
+            }
+        case _ => ()
+    }
+}
+
 func connect(config: Config, selectedhost: String, selectedport: UInt16, info: String): StreamingSocket {
     logger.info("connect ${selectedhost}:${selectedport} with timeout ${config.connTimeout} ${info}")
     var socket = TcpSocket(selectedhost, selectedport)
+    setSocketOps(socket, config, selectedhost, selectedport)
     socket.connect(timeout: config.connTimeout)
     var conn: StreamingSocket
     if (let Some(tlscfg) <- config.tlsconfig) {
@@ -168,6 +204,7 @@ func connect(config: Config, selectedhost: String, selectedport: UInt16, info: S
                 )
                 socket.close()
                 socket = TcpSocket(selectedhost, selectedport)
+                setSocketOps(socket, config, selectedhost, selectedport)
                 socket.connect(timeout: config.connTimeout)
                 conn = socket
             } else {
@@ -394,7 +431,9 @@ public class PgConn {
     func readUntilReadyForQuery() {
         while (true) {
             if (let Ok(msg) <- receiveMessage()) {
-                logger.debug("pgconn[${objId}] in readURFQ recv ${msg}")
+                if (logger.level >= DEBUG) {
+                    logger.debug("pgconn[${objId}] in readURFQ recv ${msg}")
+                }
                 if (msg is ReadyForQuery) {
                     return
                 }
@@ -716,7 +755,9 @@ public class PgConn {
         }
     }
     public func send(msg: FrontendMessage) {
-        logger.debug("pgconn[${objId}] send ${msg}")
+        if (logger.level >= DEBUG) {
+            logger.debug("pgconn[${objId}] send ${msg}")
+        }
         fb.sendMessage(msg)
     }
     func receiveMessage(): Result<BackendMessage> {

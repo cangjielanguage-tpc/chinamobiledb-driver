@@ -29,16 +29,6 @@ from std import time.*
 import slog.*
 import proto3.*
 
-public class ServerUserPasswordBreakException <: Exception {
-    public init() {
-        super()
-    }
-
-    public init(message: String) {
-        super(message)
-    }
-}
-
 public struct ServerUserPasswordInterceptorContext {
     public let addr: (String, UInt16)
     public init(addr: (String, UInt16)) {
@@ -144,9 +134,9 @@ public class ServerUserPasswordInterceptorManager {
                     case Some(v) => break
                     case _ => ()
                 }
-            } catch (ex: ServerUserPasswordBreakException) {
+            } catch (ex: InterceptorBreakException) {
                 // 如果是这个异常，那么直接往外抛出
-                logger.error("interceptor ${inter.name()} throws ServerUserPasswordBreakException. ${ex.toString()}")
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex.toString()}")
                 throw ex
             } catch (ex: Exception) {
                 logger.error("interceptor ${inter.name()} getServerUserPassword error. ${ex.toString()}")

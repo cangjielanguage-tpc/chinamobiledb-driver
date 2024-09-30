@@ -49,6 +49,10 @@ public class PGDB <: Datasource & PGDBInteface {
     public func setOption(key: String, value: String): Unit {
         match (key) {
             case "connection_timeout" => config.connTimeout = Duration.millisecond * Int64.parse(value)
+            case "read_timeout" => config.readTimeout = Duration.millisecond * Int64.parse(value)
+            case "write_timeout" => config.writeTimeout = Duration.millisecond * Int64.parse(value)
+            case "send_buffer_size" => config.sendBufferSize = Int64.parse(value)
+            case "receive_buffer_size" => config.receiveBufferSize = Int64.parse(value)
             case "balance" => config.balance = BalanceType.of(value)
             case "shuffle_addrs" => 
                 config.shuffleaddrs = stringToBool(value)

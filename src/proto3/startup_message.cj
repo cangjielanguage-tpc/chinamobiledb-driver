@@ -45,7 +45,11 @@ let DriverSetting = HashSet<String>(
         "binary_parameters",
         "balance",
         "shuffle_addrs",
-        "priority_addrs"
+        "priority_addrs",
+        "read_timeout",
+        "write_timeout",
+        "send_buffer_size",
+        "receive_buffer_size"
     ]
 )
 

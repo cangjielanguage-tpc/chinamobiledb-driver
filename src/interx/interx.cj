@@ -30,6 +30,16 @@ public interface Interceptor {
     func priority(): Int32
 }
 
+public class InterceptorBreakException <: Exception {
+    public init() {
+        super()
+    }
+
+    public init(message: String) {
+        super(message)
+    }
+}
+
 let disableInterx = ThreadLocal<Bool>()
 public func disableInterceptor(): Unit {
     disableInterx.set(true)

@@ -29,16 +29,6 @@ from std import time.*
 import slog.*
 import proto3.*
 
-public class ServerAddrBreakException <: Exception {
-    public init() {
-        super()
-    }
-
-    public init(message: String) {
-        super(message)
-    }
-}
-
 public struct ServerAddrInterceptorContext {
     // 当前待选的地址
     public let addrs: ArrayList<(String, UInt16)>
@@ -151,9 +141,9 @@ public class ServerAddrInterceptorManager {
                     case Some(v) => break
                     case _ => ()
                 }
-            } catch (ex: ServerAddrBreakException) {
+            } catch (ex: InterceptorBreakException) {
                 // 如果是这个异常，那么直接往外抛出
-                logger.error("interceptor ${inter.name()} throws ServerAddrBreakException. ${ex.toString()}")
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex.toString()}")
                 throw ex
             } catch (ex: Exception) {
                 logger.error("interceptor ${inter.name()} getServerAddr error. ${ex.toString()}")

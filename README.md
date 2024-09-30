@@ -14,6 +14,8 @@
 2. 与数据库通信以文本通信为主，二进制通信为辅
 3. 支持尽可能多的SqlDataType与数据库类型之间的转换
 4. 支持配置主备集群实例到连接串中，并且自动把DDL、DML、DCL发给主实例。另外，transaction事务也会连接主实例来完成。[连接数据库主备集群说明](/CLUSTER.md)
+5. 提供插件机制，方便扩展自定义功能。[插件说明](/INTERX.md)
+6. 提供更多的数据库连接配置。[连接配置说明](/CONFIG.md)
 
 ## 开发计划
 
@@ -268,4 +270,4 @@ main(): Int64 {
 
 本项目由[北京宝兰德软件股份有限公司](https://www.bessystem.com)研发团队实现并维护。 欢迎大家试用，并提供宝贵的意见和建议。<br>
 
-技术支持和意见反馈请提[Issue](https://gitee.com/HW-PLLAB/chinamobiledb-driver/issues)。
+技术支持和意见反馈请提[Issue](https://gitcode.com/Cangjie-TPC/chinamobiledb-driver/issues)。

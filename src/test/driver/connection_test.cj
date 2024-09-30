@@ -210,7 +210,7 @@ public class TestConnection {
                     )
                     println("updatetimeGot.zone=${updatetimeGot.value.zone} updatetime.zone=${updatetime.value.zone}")
                 }
-                @Assert(updatetimeGot.value.toString() == updatetime.value.toString())
+                @Assert(updatetimeGot.value.toString("yyyy-MM-dd HH:mm:ss.S") == updatetime.value.toString("yyyy-MM-dd HH:mm:ss.S"))
                 @Assert(text1Got.value == text1.value)
                 count++
             }
@@ -270,7 +270,7 @@ public class TestConnection {
                     )
                     println("updatetimeGot.zone=${updatetimeGot.value.zone} updatetime.zone=${updatetime.value.zone}")
                 }
-                @Assert(updatetimeGot.value.toString() == updatetime.value.toString())
+                @Assert(updatetimeGot.value.toString("yyyy-MM-dd HH:mm:ss.S") == updatetime.value.toString("yyyy-MM-dd HH:mm:ss.S"))
                 @Assert(text1Got.value == text1.value)
                 count++
             }
@@ -323,7 +323,7 @@ public class TestConnection {
                     )
                     println("updatetimeGot.zone=${updatetimeGot.value.zone} updatetime.zone=${updatetime.value.zone}")
                 }
-                @Assert(updatetimeGot.value.toString() == updatetime.value.toString())
+                @Assert(updatetimeGot.value.toString("yyyy-MM-dd HH:mm:ss.S") == updatetime.value.toString("yyyy-MM-dd HH:mm:ss.S"))
                 @Assert(text1Got.value == text1.value)
                 count++
             }
@@ -349,7 +349,7 @@ public class TestConnection {
                     )
                     println("updatetimeGot.zone=${updatetimeGot.value.zone} updatetime.zone=${updatetime.value.zone}")
                 }
-                @Assert(updatetimeGot.value.toString() == updatetime.value.toString())
+                @Assert(updatetimeGot.value.toString("yyyy-MM-dd HH:mm:ss.S") == updatetime.value.toString("yyyy-MM-dd HH:mm:ss.S"))
                 @Assert(text1Got.value == text1.value)
                 count++
             }

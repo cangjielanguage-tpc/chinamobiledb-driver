@@ -137,6 +137,10 @@ public class StmtInterceptorManager {
         for (inter in inters) {
             try {
                 inter.queryStart(context)
+            } catch (ex: InterceptorBreakException) {
+                // 如果是这个异常，那么直接往外抛出
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex.toString()}")
+                throw ex
             } catch (ex: Exception) {
                 logger.error("interceptor ${inter.name()} queryStart error. ${ex.toString()}")
             }
@@ -151,6 +155,10 @@ public class StmtInterceptorManager {
         for (inter in inters) {
             try {
                 inter.querySuccess(context)
+            } catch (ex: InterceptorBreakException) {
+                // 如果是这个异常，那么直接往外抛出
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex.toString()}")
+                throw ex
             } catch (ex: Exception) {
                 logger.error("interceptor ${inter.name()} queryEnd error. ${ex.toString()}")
             }
@@ -165,8 +173,12 @@ public class StmtInterceptorManager {
         for (inter in inters) {
             try {
                 inter.queryException(context, ex)
-            } catch (ex: Exception) {
-                logger.error("interceptor ${inter.name()} queryException error. ${ex.toString()}")
+            } catch (ex2: InterceptorBreakException) {
+                // 如果是这个异常，那么直接往外抛出
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex2.toString()}")
+                throw ex2
+            } catch (ex2: Exception) {
+                logger.error("interceptor ${inter.name()} queryException error. ${ex2.toString()}")
             }
         }
     }
@@ -179,6 +191,10 @@ public class StmtInterceptorManager {
         for (inter in inters) {
             try {
                 inter.updateStart(context)
+            } catch (ex: InterceptorBreakException) {
+                // 如果是这个异常，那么直接往外抛出
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex.toString()}")
+                throw ex
             } catch (ex: Exception) {
                 logger.error("interceptor ${inter.name()} updateStart error. ${ex.toString()}")
             }
@@ -193,6 +209,10 @@ public class StmtInterceptorManager {
         for (inter in inters) {
             try {
                 inter.updateSuccess(context)
+            } catch (ex: InterceptorBreakException) {
+                // 如果是这个异常，那么直接往外抛出
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex.toString()}")
+                throw ex
             } catch (ex: Exception) {
                 logger.error("interceptor ${inter.name()} updateEnd error. ${ex.toString()}")
             }
@@ -207,8 +227,12 @@ public class StmtInterceptorManager {
         for (inter in inters) {
             try {
                 inter.updateException(context, ex)
-            } catch (ex: Exception) {
-                logger.error("interceptor ${inter.name()} updateException error. ${ex.toString()}")
+            } catch (ex2: InterceptorBreakException) {
+                // 如果是这个异常，那么直接往外抛出
+                logger.error("interceptor ${inter.name()} throws InterceptorBreakException. ${ex2.toString()}")
+                throw ex2
+            } catch (ex2: Exception) {
+                logger.error("interceptor ${inter.name()} updateException error. ${ex2.toString()}")
             }
         }
     }
